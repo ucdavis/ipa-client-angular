@@ -16,6 +16,8 @@ class BudgetSelectors {
         let lineItemCategoryList = [];
 
         lineItemCategories.ids.forEach(function (lineItemCategoryId) {
+          // "9. Funds not in GENT Account" kept for older line items but no longer used for new funds
+          if (lineItemCategoryId === 9) { return; }
           lineItemCategoryList.push(lineItemCategories.list[lineItemCategoryId]);
         });
 
