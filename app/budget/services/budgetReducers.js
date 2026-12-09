@@ -1441,7 +1441,7 @@ class BudgetReducers {
 				newPageState.budget = newState.budget;
 				newPageState.ui = newState.ui;
 				newPageState.lineItemCategories = BudgetSelectors.generateLineItemCategories(newState.lineItemCategories);
-				newPageState.lineItemTypes = newState.lineItemTypes.list;
+				newPageState.lineItemTypes = BudgetSelectors.generateLineItemTypes(newState.lineItemTypes);
 				newPageState.reasonCategories = _array_sortByProperty(Object.values(newState.reasonCategories.list), ["description"]);
 				newPageState.expenseItemTypes = newState.expenseItemTypes.list;
 				newPageState.courses = newState.courses;
