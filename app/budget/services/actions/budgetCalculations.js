@@ -189,7 +189,12 @@ class BudgetCalculations {
 				BudgetReducers._state.ui.implicitLineItemCount = implicitLineItems;
 
 				BudgetReducers._state.ui.fundsNav.tabOverrides["Suggested"] = implicitLineItems > 0 ? "Suggested (" + implicitLineItems + ")" : null;
-				calculatedLineItems = _array_sortByProperty(calculatedLineItems, "lineItemCategoryId");
+				// Approved FTE Budget (10) first, then by category
+				calculatedLineItems.sort(function (a, b) {
+					var rankA = a.lineItemCategoryId === 10 ? 0 : a.lineItemCategoryId;
+					var rankB = b.lineItemCategoryId === 10 ? 0 : b.lineItemCategoryId;
+					return rankA - rankB;
+				});
 
 				BudgetReducers.reduce({
 					type: ActionTypes.CALCULATE_LINE_ITEMS,
