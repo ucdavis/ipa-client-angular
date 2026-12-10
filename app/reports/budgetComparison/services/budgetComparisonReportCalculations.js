@@ -168,7 +168,7 @@ class BudgetComparisonReportCalculations {
             return;
           }
 
-          var courseNumber = parseInt(sectionGroupCost.courseNumber);
+          var courseNumber = parseInt(sectionGroupCost.courseNumber.slice(0, 3).replace(/x/gi, "0"), 10);
           var seats = sectionGroupCost.enrollment;
 
           const cost = this._calculateCourseTotalCost(selectedScenario, sectionGroupCost, instructorTypeCosts, instructorCosts, sectionGroupCostInstructors);

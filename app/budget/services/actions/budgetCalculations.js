@@ -587,8 +587,9 @@ class BudgetCalculations {
 							summary.byTerm[term].totalCosts += (sectionGroupCost.taCost || 0) + (sectionGroupCost.readerCost || 0) + replacementCosts[1];
 
 							var units = CourseService.getUnits(sectionGroupCost) || 0;
+							var courseNumber = parseInt(sectionGroupCost.courseNumber.slice(0, 3).replace(/x/gi, "0"), 10);
 
-							if (parseInt(sectionGroupCost.courseNumber.slice(0,3)) >= 200) {
+							if (courseNumber >= 200) {
 								summary.byTerm[term].gradSCH += CourseService.getSCH(sectionGroupCost.enrollment, sectionGroupCost);
 							} else {
 								summary.byTerm[term].undergradSCH += CourseService.getSCH(sectionGroupCost.enrollment, sectionGroupCost);
@@ -596,9 +597,9 @@ class BudgetCalculations {
 
 							summary.byTerm[term].totalUnits += units;
 							summary.byTerm[term].totalSCH += CourseService.getSCH(sectionGroupCost.enrollment, sectionGroupCost);
-							summary.byTerm[term].lowerDivCount += (parseInt(sectionGroupCost.courseNumber) < 100 ? 1 : 0);
-							summary.byTerm[term].upperDivCount += (parseInt(sectionGroupCost.courseNumber) >= 100 && parseInt(sectionGroupCost.courseNumber) < 200 ? 1 : 0);
-							summary.byTerm[term].graduateCount += (parseInt(sectionGroupCost.courseNumber) > 199 ? 1 : 0);
+							summary.byTerm[term].lowerDivCount += (courseNumber < 100 ? 1 : 0);
+							summary.byTerm[term].upperDivCount += (courseNumber >= 100 && courseNumber < 200 ? 1 : 0);
+							summary.byTerm[term].graduateCount += (courseNumber > 199 ? 1 : 0);
 							summary.byTerm[term].enrollment += sectionGroupCost.enrollment || 0;
 							summary.byTerm[term].sectionCount += sectionGroupCost.sectionCount || 0;
 							summary.byTerm[term].totalOfferingsCount += 1;
