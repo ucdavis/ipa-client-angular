@@ -66,7 +66,7 @@
 			</thead>
 
 			<tbody>
-				<tr ng-repeat="lineItem in lineItems track by $index" ng-show="lineItem.id > 0 && lineItem.hidden == false">
+				<tr ng-repeat="lineItem in lineItems | filter:isActiveLineItem track by $index">
 					<!-- Checkbox -->
 					<td ng-if="!ui.isBudgetRequest" class="line-items__table-cell do-not-print" ng-class-odd="'line-items__table-cell--dark'">
 						<div class="line-items__table-container--checkbox">
@@ -195,7 +195,7 @@
 			</thead>
 
 			<tbody>
-				<tr ng-repeat="lineItem in lineItems track by $index" ng-show="!lineItem.id || lineItem.hidden">
+				<tr ng-repeat="lineItem in lineItems | filter:isSuggestedLineItem track by $index">
 					<!-- Checkbox -->
 					<td ng-if="!ui.isBudgetRequest" class="line-items__table-cell" ng-class-odd="'line-items__table-cell--dark'">
 						<div class="line-items__table-container--checkbox">

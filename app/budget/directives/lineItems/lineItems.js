@@ -17,6 +17,15 @@ let lineItems = function ($rootScope, BudgetActions) {
 		link: function (scope) {
 			scope.isDeansOffice = scope.currentUser.isDeansOffice();
 
+			// Filter rows instead of hiding them so alternating row colors only count visible rows
+			scope.isActiveLineItem = function(lineItem) {
+				return lineItem.id > 0 && lineItem.hidden == false;
+			};
+
+			scope.isSuggestedLineItem = function(lineItem) {
+				return !lineItem.id || lineItem.hidden;
+			};
+
 			scope.addLineItem = function(lineItem) {
 				BudgetActions.createLineItem(lineItem, scope.selectedBudgetScenario.id, lineItem.message);
 			};
