@@ -104,3 +104,8 @@
   padding: 30px;
 	color: gray;
 }
+
+.line-items__linked-course {
+	color: #777;
+	font-size: 0.9em;
+}

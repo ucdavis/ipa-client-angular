@@ -41,6 +41,28 @@ let addLineItem = function ($rootScope, BudgetActions) {
 			scope.selectLineItemCategory = function(category) {
 				scope.newLineItem.lineItemCategoryId = category.id;
 				scope.newLineItem.categoryDescription = category.description;
+
+				if (!scope.canLinkCourse()) {
+					scope.selectSectionGroupCost();
+				}
+			};
+
+			// Not tied to a course: 8. Additional Funds From Dean's Office (tracked in Smartsheet),
+			// 10. Approved FTE Budget, 11. Funds Not in LXXX002
+			var unlinkableCategoryIds = [8, 10, 11];
+
+			scope.canLinkCourse = function() {
+				return scope.newLineItem.lineItemCategoryId > 0 && !unlinkableCategoryIds.includes(scope.newLineItem.lineItemCategoryId);
+			};
+
+			// A course can be linked to only one lineItem
+			scope.isCourseAvailable = function(sectionGroupCost) {
+				return !sectionGroupCost.linkedLineItemId || sectionGroupCost.linkedLineItemId == scope.newLineItem.id;
+			};
+
+			scope.selectSectionGroupCost = function(sectionGroupCost) {
+				scope.newLineItem.sectionGroupCostId = sectionGroupCost ? sectionGroupCost.id : null;
+				scope.newLineItem.sectionGroupCostDescription = sectionGroupCost ? sectionGroupCost.linkDescription : null;
 			};
 
 			scope.selectLineItemTerm = function (term) {

@@ -1,3 +1,5 @@
+import { _array_sortByProperty } from 'shared/helpers/array';
+
 /*
 	Selectors are pure javascript functions that translate the normalized state into nested objects for the view
 */
@@ -41,6 +43,27 @@ class BudgetSelectors {
       },
       generateSelectedBudgetScenario: function (budgetScenarios, ui) {
         return budgetScenarios.list[ui.selectedBudgetScenarioId];
+      },
+      // Replacement courses (with a reason category) in the selected scenario that a fund line can link to
+      generateLinkableSectionGroupCosts: function (sectionGroupCosts, ui) {
+        // 1. Emeriti - Recalled, 2. Visiting Professor, 3. Associate Instructor,
+        // 4. Unit 18 Pre-Six Lecturer, 5. Continuing Lecturer, 7. Instructor
+        const linkableInstructorTypeIds = [1, 2, 3, 4, 5, 7];
+        let sectionGroupCostList = [];
+
+        sectionGroupCosts.ids.forEach(function (sectionGroupCostId) {
+          let sectionGroupCost = sectionGroupCosts.list[sectionGroupCostId];
+
+          if (sectionGroupCost.budgetScenarioId != ui.selectedBudgetScenarioId || sectionGroupCost.disabled) { return; }
+          if (!sectionGroupCost.reasonCategoryId) { return; }
+
+          let instructors = sectionGroupCost.sectionGroupCostInstructors || [];
+          if (instructors.some(instructor => linkableInstructorTypeIds.includes(instructor.instructorTypeId))) {
+            sectionGroupCostList.push(sectionGroupCost);
+          }
+        });
+
+        return _array_sortByProperty(sectionGroupCostList, ["termCode", "subjectCode", "courseNumber", "sequencePattern"]);
       }
     };
   }

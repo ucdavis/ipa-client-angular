@@ -111,6 +111,9 @@
 					<!-- Description -->
 					<td class="line-items__table-cell" ng-class-odd="'line-items__table-cell--dark'">
 						{{ lineItem.description }}
+						<div ng-if="lineItem.sectionGroupCostDescription" class="line-items__linked-course">
+							{{ lineItem.sectionGroupCostDescription }}
+						</div>
 					</td>
 
 					<!-- Notes -->

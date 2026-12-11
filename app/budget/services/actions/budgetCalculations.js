@@ -128,6 +128,8 @@ class BudgetCalculations {
 				var self = this;
 				var calculatedLineItems = [];
 
+				self.calculateSectionGroupCostLinks();
+
 				// Set meta data on persisted lineItems
 				BudgetReducers._state.lineItems.ids.forEach(function(lineItemId) {
 					var lineItem = BudgetReducers._state.lineItems.list[lineItemId];
@@ -165,6 +167,10 @@ class BudgetCalculations {
 						// Set lineItem category description
 						lineItem.categoryDescription = BudgetReducers._state.lineItemCategories.list[lineItem.lineItemCategoryId].description;
 
+						// Set linked course description
+						var linkedSectionGroupCost = BudgetReducers._state.sectionGroupCosts.list[lineItem.sectionGroupCostId];
+						lineItem.sectionGroupCostDescription = linkedSectionGroupCost ? linkedSectionGroupCost.linkDescription : null;
+
 						calculatedLineItems.push(lineItem);
 					}
 				});
@@ -201,6 +207,26 @@ class BudgetCalculations {
 					payload: {
 						calculatedLineItems: calculatedLineItems
 					}
+				});
+			},
+			// Marks each sectionGroupCost with the lineItem linked to it, including hidden lineItems
+			calculateSectionGroupCostLinks: function() {
+				var sectionGroupCosts = BudgetReducers._state.sectionGroupCosts;
+				var lineItems = BudgetReducers._state.lineItems;
+
+				sectionGroupCosts.ids.forEach(function(sectionGroupCostId) {
+					var sectionGroupCost = sectionGroupCosts.list[sectionGroupCostId];
+					sectionGroupCost.linkDescription = sectionGroupCost.subjectCode + " " + sectionGroupCost.courseNumber + " " + sectionGroupCost.sequencePattern + " - " + TermService.getTermName(sectionGroupCost.termCode);
+					sectionGroupCost.linkedLineItemId = null;
+				});
+
+				lineItems.ids.forEach(function(lineItemId) {
+					var lineItem = lineItems.list[lineItemId];
+					var sectionGroupCost = sectionGroupCosts.list[lineItem.sectionGroupCostId];
+
+					if (!sectionGroupCost) { return; }
+
+					sectionGroupCost.linkedLineItemId = lineItem.id;
 				});
 			},
 			isLineItemFiltered: function(lineItem) {
